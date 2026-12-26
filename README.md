@@ -1,22 +1,18 @@
 <div align="center">
-  <img src="docs/mark.svg" alt="ResumeTrail" width="56" height="56" />
+  <img src="docs/mark.svg" alt="" width="56" height="56" />
   <h1>ResumeTrail</h1>
-  <p>A local-first Chrome side panel extension for saving task workspaces, checkpoint history, and progress notes.</p>
-
+  <p>Save your tabs and your next step. Quit Chrome and pick up where you left off.</p>
+  <p><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
   <p>
-    <a href="https://github.com/DStevenFelix/ResumeTrail/actions/workflows/ci.yml"><img src="https://github.com/DStevenFelix/ResumeTrail/actions/workflows/ci.yml/badge.svg" alt="Verify" /></a>
-    <img src="https://img.shields.io/badge/version-0.1.0-2563eb" alt="Version 0.1.0" />
-    <img src="https://img.shields.io/badge/Chrome-121%2B%20%C2%B7%20MV3-4285F4?logo=googlechrome&logoColor=white" alt="Chrome 121+ MV3" />
+    <a href="https://github.com/DStevenFelix/ResumeTrail/releases/latest/download/ResumeTrail-Chrome.zip"><img src="https://img.shields.io/badge/Download_for_Chrome-ZIP-3657cd?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Download for Chrome (ZIP)" /></a>
   </p>
-
+  <p>macOS · Windows · Linux &nbsp; | &nbsp; Chrome 121+</p>
   <p>
-    <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/ResumeTrail-0.1.0-Chrome.zip">Download Chrome ZIP (v0.1.0)</a> · <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/demo-en.mp4">Watch the 13-second demo (MP4)</a>
+    <a href="https://github.com/DStevenFelix/ResumeTrail/releases/latest">Releases</a> · <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/demo-en.mp4">13-second demo</a> · <a href="PRIVACY.md">Privacy</a>
   </p>
 </div>
 
-ResumeTrail lives in Chrome's side panel and helps you pause and resume multi-tab tasks without losing context. Stash a set of open tabs into a named workspace, jot down where you stopped, and search your notes or page titles later to reopen everything in one click.
-
-All workspaces and snapshots stay locally in IndexedDB with no account or cloud service required. If you want automated tab clustering, you can connect a local Ollama instance or any OpenAI-compatible API endpoint.
+Reading a paper with the code, a translation and a video open? Keep the paper and the repo, leave a note like “Compare the training code tomorrow,” then close Chrome. **Resume** brings back those two tabs and the note in the side panel.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/demo-en.mp4">
@@ -24,49 +20,46 @@ All workspaces and snapshots stay locally in IndexedDB with no account or cloud 
   </a>
 </p>
 
-## Features
+## Install
 
-- **Task Workspaces & Checkpoints** — Group tabs by task rather than flat bookmark lists. Append new checkpoints as your research evolves and switch back to any earlier snapshot from the history menu.
-- **Progress Notes & Full-Text Search** — Attach a plain-text note to each checkpoint so you know what to pick up next. Search across workspace names, notes, page titles, and domains (including `today` and `yesterday` filters) via MiniSearch.
-- **Clean Tab Restoration** — Reopen saved tabs in a new window (default) or the current window, preserve pinned tab states, and skip duplicate open URLs automatically.
-- **Native Chrome Side Panel UI** — Built for narrow side-panel layouts (`320px` and wider), with instant English / Simplified Chinese switching and automatic system light/dark mode.
-- **Optional Bring-Your-Own-Model AI** — Connect Ollama or an OpenAI Chat Completions-compatible endpoint to cluster open tabs into workspaces, create native Chrome tab groups, or run natural-language commands with a review step before applying changes.
-- **Local Storage & JSON Backups** — Everything runs inside your local browser profile. Export workspaces to JSON for backup or migration, with both merge and replace import modes.
+**[Download ResumeTrail-Chrome.zip](https://github.com/DStevenFelix/ResumeTrail/releases/latest/download/ResumeTrail-Chrome.zip)** for macOS, Windows or Linux. The same build runs on all three. No GitHub account, terminal or AI setup required.
 
-## Installation
+1. **Extract the ZIP** into a folder you’ll keep. Double-click it on macOS, choose **Extract All** on Windows, or use the file manager on Linux.
+2. Enter `chrome://extensions` in Chrome’s address bar and turn on **Developer mode**.
+3. Click **Load unpacked** and select the folder that directly contains `manifest.json`. Leave the folder in place.
+4. Open the puzzle-piece menu in Chrome’s toolbar and pin **ResumeTrail**. Visit a web page and click the extension icon to see your tabs in the side panel.
 
-### Option 1: Load the Prebuilt Extension
+> **Missing manifest?** Look one folder deeper. Use the extension ZIP linked above. GitHub’s **Source code** and **Code → Download ZIP** contain the project source.
 
-1. Download [`ResumeTrail-0.1.0-Chrome.zip`](https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/ResumeTrail-0.1.0-Chrome.zip) and extract it to a permanent folder on your computer. *(Keep this folder in place while the extension is installed.)*
-2. Open `chrome://extensions` in desktop Chrome (`121+`) and enable **Developer mode** in the top-right corner.
-3. Click **Load unpacked** and select the extracted folder that directly contains `manifest.json`.
-4. Click the **Extensions** puzzle icon in Chrome's toolbar, pin **ResumeTrail**, and click its icon to open the side panel.
+## Resume after quitting Chrome
 
-> **Updating unpacked builds:** Export a JSON backup in **Settings → Data** first, extract the new release into the same folder, and click **Reload** on `chrome://extensions`.
+**Save a checkpoint before you quit.** ResumeTrail keeps the pages you choose. It doesn’t automatically capture every window on exit.
 
-### Option 2: Build from Source
+1. From **Home**, click **Quick Save**. Select the tabs, name the workspace and optionally write a note. Click **Save checkpoint**. Once the saved pages appear, you can quit Chrome.
+2. Reopen Chrome with the same profile. Click ResumeTrail, then **Resume** beside your task in **Recent spaces**. For older work, search **Spaces** by name, page title, domain or note.
+3. By default, tabs open in a new window. To use the current window as shown in the demo, turn off **Resume in new window** in **Settings**. The notice counts opened tabs, skipped duplicates and failures.
 
-Requires [Node.js](https://nodejs.org/) `24+` and [pnpm](https://pnpm.io/).
+As the task changes, use **Add checkpoint** in the same workspace. Select an earlier entry in **Checkpoint history** to see its note and reopen that set of pages.
 
-```bash
-git clone https://github.com/DStevenFelix/ResumeTrail.git
-cd ResumeTrail
-pnpm install --frozen-lockfile
-pnpm build
-```
+| Saved with the checkpoint | Outside the snapshot |
+| --- | --- |
+| URLs, titles, pinned state, progress notes and previous checkpoints | Scroll position, unfinished forms, site logins and exact multi-window layouts |
 
-Then open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and choose `.output/chrome-mv3`.
+## Updates and backups
 
-## Usage
+Workspaces stay in this Chrome profile. They don’t sync across devices. Export JSON from **Settings → Data** before updating. Extract the new build into the same folder and click **Reload** at `chrome://extensions`. Back up before moving the folder, switching computers or uninstalling. Keep backups private because they include URLs and notes.
 
-### Saving and Restoring Workspaces
+## Screenshots
 
-1. Open the side panel from Chrome's toolbar and click **Quick Save** on the **Home** tab.
-2. Uncheck any tabs you want to leave out, enter a **Workspace name** and an optional progress note, and click **Save checkpoint** (check *Ask to close saved tabs* if you want to clear the window right after saving).
-3. To save updated tabs to the same task later, open the workspace and click **Add checkpoint**. Use **Checkpoint history** to inspect or restore earlier snapshots.
-4. Switch to **Spaces** in the bottom bar to search saved tasks and click **Resume** to reopen all tabs. You can toggle between restoring into a new window or the current window under **Settings → Defaults**.
+<p align="center">
+  <img width="32%" src="docs/home-en.png" alt="Home view showing current tabs and recent spaces" />
+  &nbsp;
+  <img width="32%" src="docs/checkpoint-en.png" alt="Workspace detail with checkpoint history and progress note" />
+  &nbsp;
+  <img width="32%" src="docs/restore-en.png" alt="Restoring tabs in dark mode" />
+</p>
 
-### Optional AI Tab Organization
+## Optional AI Tab Organization
 
 AI features are disabled until you configure an endpoint:
 
@@ -87,25 +80,26 @@ Ollama blocks requests from browser extensions unless the extension origin is ex
 
 </details>
 
-## Screenshots
+## Privacy and permissions
 
-<p align="center">
-  <img width="32%" src="docs/home-en.png" alt="Home view showing current tabs and recent spaces" />
-  &nbsp;
-  <img width="32%" src="docs/checkpoint-en.png" alt="Workspace detail with checkpoint history and progress note" />
-  &nbsp;
-  <img width="32%" src="docs/restore-en.png" alt="Restoring tabs in dark mode" />
-</p>
-
-## Privacy & Permissions
-
-- **Local-only by default:** Workspaces, tab URLs, notes, and activity logs live in IndexedDB inside your active Chrome profile. There are no accounts, analytics, or background network calls.
-- **Minimal host access:** The manifest requests `sidePanel`, `tabs`, `tabGroups`, `storage`, `unlimitedStorage`, and `scripting`, with **no** pre-authorized host permissions. Site permissions are requested on demand only when connecting a model endpoint or reading approved page excerpts.
-- **Credentials & backups:** Model API keys are stored locally in `chrome.storage.local` (`TRUSTED_CONTEXTS`, plain text) and are excluded from exported JSON files. Export a backup in **Settings → Data** before uninstalling the extension.
-
-For full permission and data-handling details, see [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
+Workspaces and notes live in IndexedDB. The extension starts without host access. It requests access when you connect a model or approve page excerpts. Review what you share with a model, including potentially sensitive URLs, titles and notes. API keys are stored locally in plain text and excluded from backups. [Privacy](PRIVACY.md) · [Security](SECURITY.md)
 
 ## Development
+
+[![Verify](https://github.com/DStevenFelix/ResumeTrail/actions/workflows/ci.yml/badge.svg)](https://github.com/DStevenFelix/ResumeTrail/actions/workflows/ci.yml)
+
+[GitHub Packages](https://github.com/DStevenFelix/ResumeTrail/pkgs/npm/resumetrail) distributes the unpacked extension under `chrome/` in `@dstevenfelix/resumetrail`. The npm registry requires GitHub authentication. For a browser install, use the [Release ZIP](https://github.com/DStevenFelix/ResumeTrail/releases/latest/download/ResumeTrail-Chrome.zip).
+
+To build from source, use Node.js 24 and pnpm 11.25.0.
+
+```bash
+git clone https://github.com/DStevenFelix/ResumeTrail.git
+cd ResumeTrail
+pnpm install --frozen-lockfile
+pnpm build
+```
+
+Then open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and choose `.output/chrome-mv3`.
 
 ```bash
 pnpm dev          # Start WXT in watch mode

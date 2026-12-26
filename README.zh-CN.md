@@ -1,22 +1,18 @@
 <div align="center">
-  <img src="docs/mark.svg" alt="ResumeTrail" width="56" height="56" />
+  <img src="docs/mark.svg" alt="" width="56" height="56" />
   <h1>ResumeTrail</h1>
-  <p>在 Chrome 侧边栏按任务保存标签页、检查点历史与工作进度的本地优先浏览器扩展。</p>
-
+  <p>把网页和下一步一起保存。退出 Chrome，明天从原处继续。</p>
+  <p><a href="README.md">English</a> · <strong>简体中文</strong></p>
   <p>
-    <a href="https://github.com/DStevenFelix/ResumeTrail/actions/workflows/ci.yml"><img src="https://github.com/DStevenFelix/ResumeTrail/actions/workflows/ci.yml/badge.svg" alt="Verify" /></a>
-    <img src="https://img.shields.io/badge/version-0.1.0-2563eb" alt="Version 0.1.0" />
-    <img src="https://img.shields.io/badge/Chrome-121%2B%20%C2%B7%20MV3-4285F4?logo=googlechrome&logoColor=white" alt="Chrome 121+ MV3" />
+    <a href="https://github.com/DStevenFelix/ResumeTrail/releases/latest/download/ResumeTrail-Chrome.zip"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20Chrome%20%E6%89%A9%E5%B1%95-ZIP-3657cd?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="下载 Chrome 扩展 (ZIP)" /></a>
   </p>
-
+  <p>macOS · Windows · Linux &nbsp; | &nbsp; Chrome 121+</p>
   <p>
-    <a href="README.md">English</a> · <strong>简体中文</strong> · <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/ResumeTrail-0.1.0-Chrome.zip">下载 Chrome 扩展包 (v0.1.0)</a> · <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/demo-zh-CN.mp4">12 秒操作演示 (MP4)</a>
+    <a href="https://github.com/DStevenFelix/ResumeTrail/releases/latest">版本说明</a> · <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/demo-zh-CN.mp4">12 秒演示</a> · <a href="PRIVACY.md">隐私与权限</a>
   </p>
 </div>
 
-ResumeTrail 运行在 Chrome 浏览器的右侧边栏中，用来解决多任务切换时“存了一堆网页却忘了当时看到哪”的问题。切换工作前，可以把当前窗口相关的标签页保存为一个工作区，顺手写一句当前进度；下次回来时搜索工作区名称、网页标题或当时的备注，就能一键把整组页面恢复出来。
-
-所有工作区、网页快照和备注都保存在本机浏览器的 IndexedDB 中，无需注册账号，也没有云端同步。如果你希望自动归类打开的网页，也可以按需接入本机 Ollama 或任意兼容 OpenAI 格式的模型接口。
+读论文时，你可能还开着代码仓库、翻译和视频。用 Chrome 侧栏里的「快速保存」选中论文和仓库，留一句“明天对照代码看训练过程”。下次打开 Chrome，点「恢复」，就能重新打开这两页，看到上次的笔记。
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/demo-zh-CN.mp4">
@@ -24,49 +20,46 @@ ResumeTrail 运行在 Chrome 浏览器的右侧边栏中，用来解决多任务
   </a>
 </p>
 
-## 功能特性
+## 安装
 
-- **按任务管理工作区与历史版本** — 不再把所有网页堆进扁平书签夹。同一项任务可以随时追加新的检查点，也可以在下拉菜单里切回任意一次历史快照。
-- **进度备注与全文搜索** — 每次保存标签页时可以记下当前进展或下一步计划。内置 MiniSearch 检索，支持按工作区名、备注内容、网页标题、域名以及 `今天` / `昨天` 快速查找。
-- **一键恢复与重复过滤** — 支持在新窗口（默认）或当前窗口批量恢复已保存的标签页，保留固定标签（Pin）状态，并自动跳过已经打开的相同网址。
-- **原生侧边栏与双语界面** — 针对 Chrome 窄侧边栏（`320px` 起）设计，右上角可随时切换简体中文与英文，自动跟随系统浅色 / 深色外观。
-- **可选接入本地或自有模型** — 支持连接本地 Ollama 或兼容 OpenAI Chat Completions 的接口，对当前标签页做智能分组、创建原生 Chrome 标签组或执行自然语言指令；默认先审阅再执行。
-- **本地存储与 JSON 导入导出** — 数据完全留在当前 Chrome 用户配置目录内，支持导出 JSON 本地备份，提供合并导入与覆盖导入两种恢复方式。
+**[下载 ResumeTrail-Chrome.zip](https://github.com/DStevenFelix/ResumeTrail/releases/latest/download/ResumeTrail-Chrome.zip)**。macOS、Windows 和 Linux 共用同一个包。无需 GitHub 账号、命令行或模型。
 
-## 安装方式
+1. **解压**到一个以后会保留的文件夹。macOS 双击 ZIP，Windows 右键选「全部解压」，Linux 用文件管理器解压。
+2. 在 Chrome 地址栏输入 `chrome://extensions`，打开右上角的「开发者模式」。
+3. 点击「加载已解压的扩展程序」，选择直接包含 `manifest.json` 的文件夹。选文件夹即可，不用拖入 ZIP。
+4. 在 Chrome 工具栏点击拼图图标，固定 **ResumeTrail**。打开普通网页，再点扩展图标，右侧会列出当前窗口的网页。
 
-### 方式一：直接加载构建包
+> 如果提示找不到清单文件，打开解压目录再检查一层。请使用上面的扩展包，GitHub 的 **Source code** 和 **Code → Download ZIP** 是源码。
 
-1. 下载 [`ResumeTrail-0.1.0-Chrome.zip`](https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/ResumeTrail-0.1.0-Chrome.zip)，解压到电脑上一个长期保留的本地文件夹（安装后请勿移动或删除该目录）。
-2. 在桌面版 Chrome（`121` 及以上版本）地址栏输入 `chrome://extensions`，打开右上角的**开发者模式**。
-3. 点击左上角**加载已解压的扩展程序**，选择解压后直接包含 `manifest.json` 的那个文件夹。
-4. 点击 Chrome 地址栏右侧的拼图图标，将 **ResumeTrail** 固定到工具栏；点击扩展图标即可在右侧打开插件边栏。
+## 退出 Chrome 后怎么恢复？
 
-> **升级提示：** 覆盖更新解压版之前，建议先在插件「设置 → 数据管理」中导出一次 JSON 备份，再将新版文件解压覆盖到原目录，并在 `chrome://extensions` 页面点击**重新加载**。
+**退出前先保存一次。** ResumeTrail 会保留你保存的检查点，退出时不会自动抓取所有窗口。
 
-### 方式二：从源码构建
+1. 在「主页」点「快速保存」，勾选需要的网页，填写工作区名称和可选的进展备注，点「保存检查点」。看到已保存的页面列表后，就可以退出 Chrome。
+2. 重新打开 Chrome，使用原来的个人资料。点 ResumeTrail，在「最近工作区」点「恢复」。找不到时，进入「工作区」搜索名称、网页标题、域名或备注。
+3. 默认在新窗口打开网页。演示中使用了当前窗口，可以在「设置」里关闭「新窗口恢复」。顶部提示会列出已打开、跳过的重复页和失败的数量。
 
-需要本地安装 [Node.js](https://nodejs.org/) `24+` 与 [pnpm](https://pnpm.io/)：
+同一个任务有新进展时，点「保存新检查点」。下次从「检查点历史」选中某一版，再点「恢复」，就能找回那一版的网页和备注。
 
-```bash
-git clone https://github.com/DStevenFelix/ResumeTrail.git
-cd ResumeTrail
-pnpm install --frozen-lockfile
-pnpm build
-```
+| 保存的内容 | 需要重新处理的内容 |
+| --- | --- |
+| 网页地址、标题、固定状态、进展备注和检查点历史 | 滚动位置、未提交的表单、网站登录状态及多个窗口的精确布局 |
 
-构建完成后，在 `chrome://extensions` 中点击**加载已解压的扩展程序**，选择项目下的 `.output/chrome-mv3` 目录即可。
+## 更新和备份
 
-## 使用说明
+工作区保存在当前 Chrome 个人资料中，不会自动同步到其他设备。更新前在「设置 → 数据管理」导出 JSON。把新版解压到原目录，在 `chrome://extensions` 点「重新加载」。换电脑、移动文件夹或卸载前先备份。备份含网址和笔记，请妥善保管。
 
-### 保存与恢复标签页
+## 界面预览
 
-1. 点击 Chrome 右上角工具栏中的 **ResumeTrail** 图标打开右侧边栏，在「主页」点击**快速保存**。
-2. 取消勾选不需要保存的页面，填写**工作区名称**和可选的进展备注，点击**保存检查点**（如果准备清空当前窗口，可勾选*保存后询问是否关闭这些标签*）。
-3. 后续任务有新进展时，进入该工作区点击**保存新检查点**即可追加新版本，旧版本仍可在**检查点历史**中随时查看和恢复。
-4. 切到边栏底部的「工作区」页即可搜索历史任务，点击**恢复**重新打开整组网页。如需改为在当前窗口直接恢复，可在「设置 → 默认行为」中调整。
+<p align="center">
+  <img width="32%" src="docs/home-zh-CN.png" alt="主页：当前窗口标签与最近工作区" />
+  &nbsp;
+  <img width="32%" src="docs/checkpoint-zh-CN.png" alt="工作区详情：检查点历史与进度备注" />
+  &nbsp;
+  <img width="32%" src="docs/restore-zh-CN.png" alt="深色模式下恢复标签页" />
+</p>
 
-### 配置可选的 AI 整理功能
+## 配置可选的 AI 整理功能
 
 不配置模型时即可完整使用手动保存、搜索和恢复功能。如需启用模型辅助整理：
 
@@ -87,25 +80,26 @@ Ollama 默认会拦截来自浏览器扩展的跨域请求，需要把扩展来�
 
 </details>
 
-## 界面预览
-
-<p align="center">
-  <img width="32%" src="docs/home-zh-CN.png" alt="主页：当前窗口标签与最近工作区" />
-  &nbsp;
-  <img width="32%" src="docs/checkpoint-zh-CN.png" alt="工作区详情：检查点历史与进度备注" />
-  &nbsp;
-  <img width="32%" src="docs/restore-zh-CN.png" alt="深色模式下恢复标签页" />
-</p>
-
 ## 隐私与权限
 
-- **默认纯本地运行：** 工作区、网页地址、进度备注和操作日志均存放在当前 Chrome 配置的 IndexedDB 中，不包含账号体系、统计上报或后台定时联网。
-- **最小权限原则：** 扩展仅声明 `sidePanel`、`tabs`、`tabGroups`、`storage`、`unlimitedStorage` 和 `scripting`，**没有**预置任何默认网站访问权限；仅在你主动连接模型接口或批准提取页面正文时，按需申请对应站点的可选权限。
-- **密钥与备份：** 模型 API 密钥以明文保存在本机 `chrome.storage.local`（限定受信任扩展上下文访问），导出 JSON 备份时会自动剔除密钥。卸载扩展前请先在「设置 → 数据管理」中导出备份。
-
-详细权限用途与安全边界请参阅 [PRIVACY.md](PRIVACY.md) 与 [SECURITY.md](SECURITY.md)。
+工作区和笔记保存在本地 IndexedDB 中。扩展默认没有任何网站的访问权限。连接模型或读取获准的页面摘录时会请求相应权限。使用模型前请检查将发送的内容，网址、标题和笔记可能含敏感信息。密钥以明文保存在本地，JSON 备份不含密钥。[隐私说明](PRIVACY.md) · [安全反馈](SECURITY.md)
 
 ## 本地开发
+
+[![Verify](https://github.com/DStevenFelix/ResumeTrail/actions/workflows/ci.yml/badge.svg)](https://github.com/DStevenFelix/ResumeTrail/actions/workflows/ci.yml)
+
+[GitHub Packages](https://github.com/DStevenFelix/ResumeTrail/pkgs/npm/resumetrail) 提供 `@dstevenfelix/resumetrail`，供需要预构建文件的开发者使用。包内的 `chrome/` 对应解压后的扩展。通过 npm 获取需要 GitHub 认证，直接安装请用 [Release ZIP](https://github.com/DStevenFelix/ResumeTrail/releases/latest/download/ResumeTrail-Chrome.zip)。
+
+从源码构建需要 Node.js 24 和 pnpm 11.25.0。
+
+```bash
+git clone https://github.com/DStevenFelix/ResumeTrail.git
+cd ResumeTrail
+pnpm install --frozen-lockfile
+pnpm build
+```
+
+构建完成后，在 `chrome://extensions` 中点击**加载已解压的扩展程序**，选择项目下的 `.output/chrome-mv3` 目录即可。
 
 ```bash
 pnpm dev          # 启动 WXT 开发监听模式
