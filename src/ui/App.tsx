@@ -29,7 +29,6 @@ import {
   type Question,
   type Translate,
 } from './views'
-import pages from './pages.json'
 import { Icon, TabPreview } from './components'
 import { label, dateText, tabCount } from './locale'
 import type { ScanTab } from '../ports/browser-port'
@@ -649,26 +648,12 @@ export function App() {
               : t('暂无匹配的工作区', 'No matching spaces')}
           </strong>
           {home && (
-            <>
-              <p>
-                {t(
-                  '保存一组网页并记下进展，下次从这里继续。',
-                  'Save your tabs with a note to pick up here next time.',
-                )}
-              </p>
-              <button
-                className="link"
-                data-testid="btn-open-sample"
-                onClick={() =>
-                  open(
-                    pages.filter((_, i) => i % 12 < 7).map((p) => p.url),
-                    true,
-                  )
-                }
-              >
-                {t('打开 21 个示例网页', 'Open 21 sample tabs')}
-              </button>
-            </>
+            <p>
+              {t(
+                '保存一组网页并记下进展，下次从这里继续。',
+                'Save your tabs with a note to pick up here next time.',
+              )}
+            </p>
           )}
         </div>
       )}

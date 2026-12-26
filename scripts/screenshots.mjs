@@ -1,9 +1,58 @@
 import { chromium, expect } from '@playwright/test'
-import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
 const dir = resolve('.output/chrome-mv3')
-const pages = JSON.parse(await readFile('src/ui/pages.json', 'utf8'))
+const pages = [
+  {
+    url: 'https://arxiv.org/abs/2501.12948',
+    title: '[2501.12948] DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL',
+  },
+  {
+    url: 'https://translate.google.com/?sl=en&tl=zh-CN&op=translate',
+    title: 'Google Translate',
+  },
+  {
+    url: 'https://github.com/deepseek-ai/DeepSeek-R1',
+    title: 'deepseek-ai/DeepSeek-R1: Incentivizing Reasoning Capability in LLMs',
+  },
+  {
+    url: 'https://www.youtube.com/watch?v=aircAruvnKk',
+    title: 'But what is a neural network? | Deep learning chapter 1 - YouTube',
+  },
+  {
+    url: 'https://music.youtube.com/playlist?list=RDCLAK5uy_kb7EBi6y3GrtJri4_ZH56Ms786DFE',
+    title: 'Deep Focus & Coding Beats - YouTube Music',
+  },
+  {
+    url: 'https://arxiv.org/abs/1706.03762',
+    title: '[1706.03762] Attention Is All You Need',
+  },
+  {
+    url: 'https://github.com/vllm-project/vllm',
+    title: 'vllm-project/vllm: A high-throughput and memory-efficient inference engine',
+  },
+  {
+    url: 'https://huggingface.co/deepseek-ai/DeepSeek-R1',
+    title: 'deepseek-ai/DeepSeek-R1 · Hugging Face',
+  },
+  {
+    url: 'https://docs.pytorch.org/docs/stable/generated/torch.compile.html',
+    title: 'torch.compile — PyTorch Documentation',
+  },
+  {
+    url: 'https://open.spotify.com/playlist/37i9dQZF1DX5trt9i14X7j',
+    title: 'Coding Mode - playlist by Spotify | Spotify',
+  },
+  {
+    url: 'https://www.youtube.com/watch?v=kCc8FmEb1nY',
+    title: "Let's build GPT: from scratch, in code, spelled out. - YouTube",
+  },
+  {
+    url: 'https://scholar.google.com/scholar?q=DeepSeek-R1+reinforcement+learning',
+    title: 'DeepSeek-R1 reinforcement learning - Google Scholar',
+  },
+]
+
 for (const locale of ['en', 'zh-CN']) {
   const zh = locale === 'zh-CN'
   const context = await chromium.launchPersistentContext('', {
@@ -22,24 +71,27 @@ for (const locale of ['en', 'zh-CN']) {
     await expect(panel.locator('html')).toHaveAttribute('lang', locale)
     const groups = [
       {
-        pages: [12, 13, 15],
-        name: zh ? '端到端测试' : 'Browser tests',
-        note: zh ? '补上重启恢复的断言。' : 'Add a check for recovery after restart.',
-      },
-      {
-        pages: [24, 30, 32, 33],
-        name: zh ? 'React 读书笔记' : 'React reading list',
-        note: zh ? '下次从共享状态这一节继续。' : 'Continue with shared state.',
-      },
-      {
-        pages: [4, 19, 0, 35, 2],
-        name: zh ? '侧栏交互设计' : 'Side panel design',
+        pages: [9, 10, 4],
+        name: zh ? '周末视频与歌单' : 'Weekend videos & music',
         note: zh
-          ? '已确认侧栏入口。下一步测试跨窗口分组。'
-          : 'The panel opens. Test groups across windows next.',
+          ? '看到 GPT 手写实现第 45 分钟，顺便收了学习背景歌单。'
+          : 'Stopped at 45:00 in the GPT walkthrough; saved focus playlist.',
+      },
+      {
+        pages: [5, 6, 8, 11],
+        name: zh ? 'vLLM 推理部署调研' : 'vLLM inference setup',
+        note: zh
+          ? '对比完 torch.compile 参数，下次跑一下本地吞吐量对比。'
+          : 'Checked torch.compile flags; benchmark local throughput next.',
+      },
+      {
+        pages: [0, 1, 2, 7, 3],
+        name: zh ? 'DeepSeek-R1 论文精读' : 'DeepSeek-R1 paper reading',
+        note: zh
+          ? '读完第 3 节强化学习训练细节，明天继续对照 GitHub 仓库与讲解视频。'
+          : 'Finished Sec 3 RL training details; check GitHub repo and video next.',
       },
     ]
-    // Render controlled page titles without contacting documentation sites.
     await context.route('https://**', (route) => {
       const item = pages.find((p) => p.url === route.request().url())
       if (!item) return route.abort()
@@ -77,7 +129,7 @@ for (const locale of ['en', 'zh-CN']) {
     await shot('checkpoint')
     await by('nav-workspaces').click()
     await panel.emulateMedia({ colorScheme: 'dark' })
-    await by('input-search').fill(zh ? '侧栏' : 'panel')
+    await by('input-search').fill('DeepSeek')
     await panel.getByText(groups.at(-1).name, { exact: true }).click()
     await by('btn-resume-checkpoint').click()
     await expect(panel.getByRole('status')).toContainText(zh ? '已打开 5' : 'Opened 5')

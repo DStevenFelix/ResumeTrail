@@ -1,82 +1,119 @@
+<div align="center">
+  <img src="docs/mark.svg" alt="ResumeTrail" width="56" height="56" />
+  <h1>ResumeTrail</h1>
+  <p>在 Chrome 侧边栏按任务保存标签页、检查点历史与工作进度的本地优先浏览器扩展。</p>
+
+  <p>
+    <a href="https://github.com/DStevenFelix/ResumeTrail/actions/workflows/ci.yml"><img src="https://github.com/DStevenFelix/ResumeTrail/actions/workflows/ci.yml/badge.svg" alt="Verify" /></a>
+    <img src="https://img.shields.io/badge/version-0.1.0-2563eb" alt="Version 0.1.0" />
+    <img src="https://img.shields.io/badge/Chrome-121%2B%20%C2%B7%20MV3-4285F4?logo=googlechrome&logoColor=white" alt="Chrome 121+ MV3" />
+  </p>
+
+  <p>
+    <a href="README.md">English</a> · <strong>简体中文</strong> · <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/ResumeTrail-0.1.0-Chrome.zip">下载 Chrome 扩展包 (v0.1.0)</a> · <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/demo-zh-CN.mp4">高清演示视频 (MP4)</a>
+  </p>
+</div>
+
+ResumeTrail 运行在 Chrome 浏览器的右侧边栏中，用来解决多任务切换时“存了一堆网页却忘了当时看到哪”的问题。切换工作前，可以把当前窗口相关的标签页保存为一个工作区，顺手写一句当前进度；下次回来时搜索工作区名称、网页标题或当时的备注，就能一键把整组页面恢复出来。
+
+所有工作区、网页快照和备注都保存在本机浏览器的 IndexedDB 中，无需注册账号，也没有云端同步。如果你希望自动归类打开的网页，也可以按需接入本机 Ollama 或任意兼容 OpenAI 格式的模型接口。
+
 <p align="center">
-  <img src="docs/mark.svg" alt="" width="64" height="64">
+  <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/demo-zh-CN.mp4">
+    <img src="docs/demo-zh-CN.gif" alt="ResumeTrail Chrome 插件实际操作演示" width="100%" />
+  </a>
 </p>
 
-<h1 align="center">ResumeTrail</h1>
+## 功能特性
 
-<p align="center">把网页和进展一起保存，下次打开就知道从哪里继续。</p>
-<p align="center"><a href="README.md">English</a> · <strong>简体中文</strong></p>
+- **按任务管理工作区与历史版本** — 不再把所有网页堆进扁平书签夹。同一项任务可以随时追加新的检查点，也可以在下拉菜单里切回任意一次历史快照。
+- **进度备注与全文搜索** — 每次保存标签页时可以记下当前进展或下一步计划。内置 MiniSearch 检索，支持按工作区名、备注内容、网页标题、域名以及 `今天` / `昨天` 快速查找。
+- **一键恢复与重复过滤** — 支持在新窗口（默认）或当前窗口批量恢复已保存的标签页，保留固定标签（Pin）状态，并自动跳过已经打开的相同网址。
+- **原生侧边栏与双语界面** — 针对 Chrome 窄侧边栏（`320px` 起）设计，右上角可随时切换简体中文与英文，自动跟随系统浅色 / 深色外观。
+- **可选接入本地或自有模型** — 支持连接本地 Ollama 或兼容 OpenAI Chat Completions 的接口，对当前标签页做智能分组、创建原生 Chrome 标签组或执行自然语言指令；默认先审阅再执行。
+- **本地存储与 JSON 导入导出** — 数据完全留在当前 Chrome 用户配置目录内，支持导出 JSON 本地备份，提供合并导入与覆盖导入两种恢复方式。
 
-<p align="center">
-  <img width="31%" src="docs/home-zh-CN.png" alt="当前窗口的网页和最近工作区">
-  &nbsp;
-  <img width="31%" src="docs/checkpoint-zh-CN.png" alt="检查点历史、个人进展和已保存网页">
-  &nbsp;
-  <img width="31%" src="docs/restore-zh-CN.png" alt="深色模式下恢复五个标签页">
-</p>
+## 安装方式
 
-ResumeTrail 是一款面向桌面 Chrome 的侧栏扩展。每个**工作区**对应一项任务，每个**检查点**记录当时的网页和进展。今天做完调研，明天继续写代码，两个阶段的网页都能单独找回。
+### 方式一：直接加载构建包
 
-快速保存、搜索、恢复都在本地完成，无需账号或模型。界面默认跟随浏览器语言和系统明暗模式。侧栏右上角可以直接切换简体中文和英文。
+1. 下载 [`ResumeTrail-0.1.0-Chrome.zip`](https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/ResumeTrail-0.1.0-Chrome.zip)，解压到电脑上一个长期保留的本地文件夹（安装后请勿移动或删除该目录）。
+2. 在桌面版 Chrome（`121` 及以上版本）地址栏输入 `chrome://extensions`，打开右上角的**开发者模式**。
+3. 点击左上角**加载已解压的扩展程序**，选择解压后直接包含 `manifest.json` 的那个文件夹。
+4. 点击 Chrome 地址栏右侧的拼图图标，将 **ResumeTrail** 固定到工具栏；点击扩展图标即可在右侧打开插件边栏。
 
-## 安装
+> **升级提示：** 覆盖更新解压版之前，建议先在插件「设置 → 数据管理」中导出一次 JSON 备份，再将新版文件解压覆盖到原目录，并在 `chrome://extensions` 页面点击**重新加载**。
 
-**使用安装包**　将 Chrome 扩展 ZIP 解压到固定目录。GitHub 上的构建包位于 **Actions → Verify → 对应运行记录 → Artifacts → ResumeTrail-Chrome**。下载后如有内层 ZIP，请继续解压，直到看到 `manifest.json`。
+### 方式二：从源码构建
 
-**从源码构建**　使用 Node.js 24 和 pnpm 11.25.0，在项目根目录执行以下命令。
+需要本地安装 [Node.js](https://nodejs.org/) `24+` 与 [pnpm](https://pnpm.io/)：
 
-```sh
+```bash
+git clone https://github.com/DStevenFelix/ResumeTrail.git
+cd ResumeTrail
 pnpm install --frozen-lockfile
 pnpm build
 ```
 
-1. 访问 `chrome://extensions` 并启用「开发者模式」。
-2. 点击「加载已解压的扩展程序」，选择包含 `manifest.json` 的目录。源码构建后选择 `.output/chrome-mv3`。macOS 可按 ⌘⇧G 输入路径。
-3. 固定 ResumeTrail，点击工具栏图标打开侧栏。
+构建完成后，在 `chrome://extensions` 中点击**加载已解压的扩展程序**，选择项目下的 `.output/chrome-mv3` 目录即可。
 
-保留安装目录。更新时在原位置替换文件，然后在扩展管理页点「重新加载」。更换目录或卸载前，请先导出备份。
+## 使用说明
 
-## 第一次保存
+### 保存与恢复标签页
 
-假设你在研究 Chrome 标签分组，窗口里有接口文档、测试用例和一篇无关文章。
+1. 点击 Chrome 右上角工具栏中的 **ResumeTrail** 图标打开右侧边栏，在「主页」点击**快速保存**。
+2. 取消勾选不需要保存的页面，填写**工作区名称**和可选的进展备注，点击**保存检查点**（如果准备清空当前窗口，可勾选*保存后询问是否关闭这些标签*）。
+3. 后续任务有新进展时，进入该工作区点击**保存新检查点**即可追加新版本，旧版本仍可在**检查点历史**中随时查看和恢复。
+4. 切到边栏底部的「工作区」页即可搜索历史任务，点击**恢复**重新打开整组网页。如需改为在当前窗口直接恢复，可在「设置 → 默认行为」中调整。
 
-1. 点「快速保存」，取消勾选无关文章，工作区命名为「标签分组」。
-2. 写下「单窗口已跑通，下次测第二个窗口」，点「保存检查点」。原标签保持打开。
-3. 下次结束工作时，在工作区里点「保存新检查点」。在「检查点历史」里可以切回任意版本。
-4. 点「恢复」重新打开网页。结果会列出打开数量、跳过的重复项，以及打开失败的网址。
+### 配置可选的 AI 整理功能
 
-默认扫描当前窗口，在新窗口恢复并去重。检查点保存网址和固定状态，不记录表单、滚动位置、登录状态或精确的多窗口布局。打开成功表示浏览器已创建标签页，目标网站可能仍需登录。
+不配置模型时即可完整使用手动保存、搜索和恢复功能。如需启用模型辅助整理：
 
-## 可选的 AI 功能
+1. 打开「设置」，填写兼容 Chat Completions 协议的接口地址（需包含版本路径，例如本地 Ollama 填 `http://127.0.0.1:11434/v1`）、模型名称及所需密钥。
+2. 点击**保存设置**，再点击**测试连接**，并在浏览器弹出的站点访问提示中点击允许。
+3. 回到「主页」后，可使用 **AI 整理**（自动聚类当前标签页并可选创建原生 Chrome 标签组）、**智能保存**，或直接在输入框用自然语言下达指令（例如：*“把刚看的论文和 GitHub 仓库存起来，然后打开文献阅读工作区”*）。
 
-进入「设置」，填写兼容 Chat Completions 的接口地址、模型名和所需密钥。地址应包含版本路径，例如本机 Ollama 的 `http://127.0.0.1:11434/v1`。扩展会追加 `/chat/completions`。保存后点击「测试连接」。
+默认执行模式为**先审阅**：模型只负责提出分组草案，你可以改名、调整页面归属或直接取消，确认后才真正写入。关闭标签页、删除工作区与覆盖导入在任何模式下都需要单独确认。
 
-| 入口 | 使用方式 |
-| --- | --- |
-| AI 整理 | 审阅工作区建议，移动或移除网页，可同时创建 Chrome 标签组。 |
-| 智能保存 | 将扫描范围或选中页保存为一个检查点，也可向现有工作区追加。 |
-| 自然语言指令 | 支持整理、按主题保存、恢复和保存后切换。例如「保存 React 相关页面，然后恢复浏览器测试」。 |
-| 重新生成 | 更新模型建议，保留自己写下的进展。 |
+<details>
+<summary><strong>连接本地 Ollama 提示 HTTP 403？</strong></summary>
 
-建议先使用「先审阅」。模型提出方案，扩展校验后执行。即使启用自动模式，关闭标签页、删除数据和覆盖导入仍需单独确认。分组撤销在本次侧栏会话内可用，恢复结果取决于原标签和分组是否存在。
+Ollama 默认会拦截来自浏览器扩展的跨域请求，需要把扩展来源加入环境变量：
 
-**模型选择会影响分类结果。** 在[本地评估](docs/model-evaluation.md)中，Qwen 2.5 0.5B 返回了格式正确的方案，却把每个网页都分成了独立工作区。开启自动模式前，请先用常见任务验证效果。
+1. 打开 `chrome://extensions` 复制 ResumeTrail 的扩展 ID。
+2. 为运行 Ollama 的服务设置环境变量 `OLLAMA_ORIGINS="chrome-extension://<你的扩展ID>"`（参考 [Ollama 官方文档](https://docs.ollama.com/faq)）。
+3. 重启 Ollama 服务后，重新点击**测试连接**即可。
 
-## 隐私与备份
+</details>
 
-工作区保存在当前 Chrome 配置中。模型请求需要先获得同意。标题、路径、个人笔记和获准发送的正文摘录可能包含敏感信息。API 密钥在本机**明文保存**。备份不含模型密钥，但包含网址、笔记和活动记录。
+## 界面预览
 
-在「设置 → 数据管理」中导出 JSON。合并导入会保留本地已有的同 ID 记录。覆盖导入经确认后替换现有资料。详见[隐私说明](PRIVACY.md)和[安全说明](SECURITY.md)。
+<p align="center">
+  <img width="32%" src="docs/home-zh-CN.png" alt="主页：当前窗口标签与最近工作区" />
+  &nbsp;
+  <img width="32%" src="docs/checkpoint-zh-CN.png" alt="工作区详情：检查点历史与进度备注" />
+  &nbsp;
+  <img width="32%" src="docs/restore-zh-CN.png" alt="深色模式下恢复标签页" />
+</p>
 
-## 常见问题
+## 隐私与权限
 
-- **快速保存不可用**　请先打开普通 HTTP 或 HTTPS 网页。扩展会跳过 Chrome 内部页面、隐身窗口和被排除的域名。
-- **Ollama 返回 403**　在 `chrome://extensions` 查询扩展 ID。按 [Ollama 官方说明](https://docs.ollama.com/faq)为服务进程的 `OLLAMA_ORIGINS` 添加精确的 `chrome-extension://<扩展ID>` 来源，然后重启服务。
-- **模型离线或方案无效**　可直接使用「快速保存」。「活动」中会显示调用状态、耗时与令牌用量。
-- **恢复后页面内容不对**　检查保存时是否开启了移除查询参数。部分网站用这些参数定位具体内容。
+- **默认纯本地运行：** 工作区、网页地址、进度备注和操作日志均存放在当前 Chrome 配置的 IndexedDB 中，不包含账号体系、统计上报或后台定时联网。
+- **最小权限原则：** 扩展仅声明 `sidePanel`、`tabs`、`tabGroups`、`storage`、`unlimitedStorage` 和 `scripting`，**没有**预置任何默认网站访问权限；仅在你主动连接模型接口或批准提取页面正文时，按需申请对应站点的可选权限。
+- **密钥与备份：** 模型 API 密钥以明文保存在本机 `chrome.storage.local`（限定受信任扩展上下文访问），导出 JSON 备份时会自动剔除密钥。卸载扩展前请先在「设置 → 数据管理」中导出备份。
 
-## 开发
+详细权限用途与安全边界请参阅 [PRIVACY.md](PRIVACY.md) 与 [SECURITY.md](SECURITY.md)。
 
-采用 Manifest V3、WXT、React、TypeScript、Dexie、MiniSearch 和 Zod。清单声明最低 Chrome 121，本地自动化验证环境为 macOS 上的 Chrome for Testing。构建命令、模块结构和测试方法见[开发指南](CONTRIBUTING.md)。
+## 本地开发
 
-[English](README.md) · [更新记录](CHANGELOG.md) · [隐私说明](PRIVACY.md) · [安全说明](SECURITY.md)
+```bash
+pnpm dev          # 启动 WXT 开发监听模式
+pnpm typecheck    # 生成扩展类型并执行 TypeScript 类型检查
+pnpm lint         # 运行 ESLint 代码与模块依赖边界检查
+pnpm test         # 运行单元测试与 IndexedDB 事务测试 (Vitest)
+pnpm test:e2e     # 构建并在独立 Chromium 环境运行端到端测试 (Playwright)
+pnpm zip          # 生成生产环境发布包至 .output/
+```
+
+技术栈基于 Chrome Manifest V3、[WXT](https://wxt.dev/)、React 19、TypeScript、[Dexie](https://dexie.org/)、[MiniSearch](https://lucaong.github.io/minisearch/) 与 [Zod](https://zod.dev/)。目录结构与测试规范详见 [CONTRIBUTING.md](CONTRIBUTING.md)，版本变更记录见 [CHANGELOG.md](CHANGELOG.md)。
