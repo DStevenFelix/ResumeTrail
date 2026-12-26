@@ -1,0 +1,19 @@
+node_modules/
+.output/
+.wxt/
+test-results/
+playwright-report/
+.DS_Store
+.env*
+eval/reports/
+*.tsbuildinfo
+# Local planning records and earlier screenshots
+/AGENTS.md
+/docs/SPEC.md
+/docs/mainline.md
+/docs/OPEN_QUESTIONS.md
+/docs/PRD.md
+/docs/acceptance-report.md
+/docs/demo-script.md
+/docs/release-checklist.md
+/docs/spikes.md

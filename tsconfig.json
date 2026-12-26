@@ -1,0 +1,12 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "types": ["node", "chrome"],
+    "skipLibCheck": true,
+    "target": "ES2022",
+    "lib": ["es2023", "dom", "dom.iterable"]
+  }
+}
