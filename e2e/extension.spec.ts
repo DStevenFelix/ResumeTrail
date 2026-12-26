@@ -238,9 +238,9 @@ test('twenty tabs, edit membership, real group and backup round trip', async () 
     await p.getByText('Clear all data').click()
     await p.getByLabel('Answer').fill('CLEAR')
     await p.getByText('Confirm', { exact: true }).click()
-    await expect(p.getByRole('status')).toContainText('Cleared')
+    await expect(p.locator('.notice[role="status"]')).toContainText('Cleared')
     await p.locator('input[type="file"]').setInputFiles(path)
-    await expect(p.getByRole('status')).toContainText('Imported')
+    await expect(p.locator('.notice[role="status"]')).toContainText('Imported')
     await by('nav-workspaces').click()
     await expect(p.getByText('Notes', { exact: true })).toBeVisible()
   } finally {
@@ -274,7 +274,7 @@ test('auto smart save, timeouts, explicit close confirmation, zh-CN dark mode', 
     await expect(p.getByRole('dialog')).toBeVisible()
     expect(ctx.pages().filter((tab) => tab.url().startsWith(base))).toHaveLength(2)
     await p.getByRole('dialog').getByText('Confirm').click()
-    await expect(p.getByRole('status')).toContainText('Closed 2')
+    await expect(p.locator('.notice[role="status"]')).toContainText('Closed 2')
     await by('nav-settings').click()
     await p.getByLabel('Language').selectOption('zh-CN')
     await by('save-settings').click()
@@ -301,7 +301,7 @@ test('interrupted review does not replay and cancellation does not save', async 
     await by('nav-home').click()
     await by('btn-ai-organize').click()
     await by('btn-plan-cancel').click()
-    await expect(p.getByRole('status')).toContainText('Cancelled')
+    await expect(p.locator('.notice[role="status"]')).toContainText('Cancelled')
     await expect(p.getByText('No saved spaces yet')).toBeVisible()
     expect(requests.length).toBe(3)
   } finally {
@@ -336,7 +336,7 @@ test('ask user, save then switch, notes remain distinct on regeneration', async 
     await by('btn-command-send').click()
     await p.getByRole('dialog').getByText('Prior').click()
     await by('btn-plan-confirm').click()
-    await expect(p.getByRole('status')).toContainText('Saved 1 · Opened 2')
+    await expect(p.locator('.notice[role="status"]')).toContainText('Saved 1 · Opened 2')
     await expect(by('progress-editor')).toHaveValue('Keep this exact text')
     reply = { goal_summary: 'New suggestion', next_steps: ['Read more'] }
     await by('btn-regenerate-insight').click()
@@ -359,7 +359,7 @@ test('unavailable permission and changed tabs are never silently saved', async (
     const tab = ctx.pages().find((t) => t.url().startsWith(base + '/1'))!
     await tab.goto(base + '/changed')
     await p.getByTestId('btn-plan-confirm').click()
-    await expect(p.getByRole('status')).toContainText('Page changed')
+    await expect(p.locator('.notice[role="status"]')).toContainText('Page changed')
     await expect(p.getByTestId('btn-resume-checkpoint')).toContainText('1')
     expect(requests.length).toBe(2)
   } finally {
