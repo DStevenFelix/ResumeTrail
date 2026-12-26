@@ -10,7 +10,7 @@
   </p>
 
   <p>
-    <a href="README.md">English</a> · <strong>简体中文</strong> · <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/ResumeTrail-0.1.0-Chrome.zip">下载 Chrome 扩展包 (v0.1.0)</a> · <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/demo-zh-CN.mp4">高清演示视频 (MP4)</a>
+    <a href="README.md">English</a> · <strong>简体中文</strong> · <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/ResumeTrail-0.1.0-Chrome.zip">下载 Chrome 扩展包 (v0.1.0)</a> · <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/demo-zh-CN.mp4">12 秒操作演示 (MP4)</a>
   </p>
 </div>
 
@@ -20,7 +20,7 @@ ResumeTrail 运行在 Chrome 浏览器的右侧边栏中，用来解决多任务
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/demo-zh-CN.mp4">
-    <img src="docs/demo-zh-CN.gif" alt="ResumeTrail Chrome 插件实际操作演示" width="100%" />
+    <img src="docs/demo-zh-CN.gif" alt="在 Chrome 侧栏保存论文、代码仓库和进展笔记，再一键恢复两个标签页" width="100%" />
   </a>
 </p>
 

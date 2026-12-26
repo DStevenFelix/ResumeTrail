@@ -10,7 +10,7 @@
   </p>
 
   <p>
-    <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/ResumeTrail-0.1.0-Chrome.zip">Download Chrome ZIP (v0.1.0)</a> · <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/demo-en.mp4">Demo Video (MP4)</a>
+    <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/ResumeTrail-0.1.0-Chrome.zip">Download Chrome ZIP (v0.1.0)</a> · <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/demo-en.mp4">Watch the 13-second demo (MP4)</a>
   </p>
 </div>
 
@@ -20,7 +20,7 @@ All workspaces and snapshots stay locally in IndexedDB with no account or cloud 
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/DStevenFelix/ResumeTrail/main/docs/demo-en.mp4">
-    <img src="docs/demo-en.gif" alt="ResumeTrail Chrome walkthrough" width="100%" />
+    <img src="docs/demo-en.gif" alt="Save a paper and its GitHub repository with a note, then reopen both from the Chrome side panel" width="100%" />
   </a>
 </p>
 
